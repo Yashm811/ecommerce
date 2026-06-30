@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Lineup | Apex Motors</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f7;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        header {
+            background-color: #1a1a1a;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #ff3e3e;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav ul li a {
+            color: #ddd;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ff3e3e;
+        }
+
+        /* Product Container & Selector */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .model-selector {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background-color: #fff;
+            border: 2px solid #ddd;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            border-color: #ff3e3e;
+            color: #ff3e3e;
+        }
+
+        .tab-btn.active {
+            background-color: #ff3e3e;
+            border-color: #ff3e3e;
+            color: #fff;
+        }
+
+        /* Product Layout Section */
+        .product-content {
+            display: none;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .product-content.active {
+            display: grid;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Left Column: Media */
+        .product-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .main-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            background-color: #eee;
+        }
+
+        /* Right Column: Info */
+        .product-info h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: #1a1a1a;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            color: #666;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ff3e3e;
+            margin-bottom: 1.5rem;
+        }
+
+        .description {
+            margin-bottom: 2rem;
+            color: #555;
+        }
+
+        /* Specs Grid */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .spec-item {
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 6px;
+            border-left: 4px solid #ff3e3e;
+        }
+
+        .spec-label {
+            font-size: 0.85rem;
+            color: #777;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .spec-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #222;
+        }
+
+        /* Features List */
+        .features-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 2.5rem;
+        }
+
+        .features-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #444;
+        }
+
+        .features-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        /* CTA Buttons */
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 1rem;
+            text-align: center;
+            font-weight: bold;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: #ff3e3e;
+            color: #fff;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #e03434;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #1a1a1a;
+            border: 2px solid #1a1a1a;
+        }
+
+        .btn-secondary:hover {
+            background-color: #1a1a1a;
+            color: #fff;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            color: #fff;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .product-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                padding: 1.5rem;
+            }
+            .main-img {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">APEX<span>MOTORS</span></a>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Inventory</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="model-selector">
+            <button class="tab-btn active" onclick="switchModel('sedan')">Aero Sport Sedan</button>
+            <button class="tab-btn" onclick="switchModel('suv')">Horizon Luxury SUV</button>
+            <button class="tab-btn" onclick="switchModel('electric')">Volt Electric GT</button>
+        </div>
+
+        <div id="sedan" class="product-content active">
+            <div class="product-gallery">
+                <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80" alt="Aero Sport Sedan" class="main-img">
+            </div>
+            <div class="product-info">
+                <h1>Aero Sport Sedan</h1>
+                <div class="tagline">Precision engineering meets track-inspired performance.</div>
+                <div class="price">$45,000</div>
+                <p class="description">The Aero Sport Sedan delivers aggressive styling backed by a refined powertrain. Crafted for those who demand daily usability without sacrificing the adrenaline of precision cornering and quick throttle response.</p>
+                
+                <div class="specs-grid">
+                    <div class="spec-item"><div class="spec-label">Engine</div><div class="spec-value">2.0L Turbo I4</div></div>
+                    <div class="spec-item"><div class="spec-label">Power</div><div class="spec-value">250 HP</div></div>
+                    <div class="spec-item"><div class="spec-label">Transmission</div><div class="spec-value">8-Speed Auto</div></div>
+                    <div class="spec-item"><div class="spec-label">0-60 mph</div><div class="spec-value">5.4 seconds</div></div>
+                </div>
+
+                <div class="features-section">
+                    <h3>Premium Standard Features</h3>
+                    <ul class="features-list">
+                        <li>Sport-tuned suspension system</li>
+                        <li>12.3-inch digital instrument cluster</li>
+                        <li>Paddle shifters & selectable drive modes</li>
+                        <li>Advanced driver safety assist suite</li>
+                    </ul>
+                </div>
+
+                <div class="cta-group">
+                    <button class="btn btn-primary">Order Now</button>
+                    <button class="btn btn-secondary">Schedule Test Drive</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="suv" class="product-content">
+            <div class="product-gallery">
+                <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=800&q=80" alt="Horizon Luxury SUV" class="main-img">
+            </div>
+            <div class="product-info">
+                <h1>Horizon Luxury SUV</h1>
+                <div class="tagline">First-class comfort for all destinations.</div>
+                <div class="price">$62,500</div>
+                <p class="description">The Horizon Luxury SUV redefines family travel with an expansive, silent cabin wrapped in high-tier materials. Command any road confidently with its intelligent hybrid system and advanced all-wheel-drive configuration.</p>
+                
+                <div class="specs-grid">
+                    <div class="spec-item"><div class="spec-label">Powertrain</div><div class="spec-value">3.0L V6 Hybrid</div></div>
+                    <div class="spec-item"><div class="spec-label">Power</div><div class="spec-value">310 HP</div></div>
+                    <div class="spec-item"><div class="spec-label">Drivetrain</div><div class="spec-value">Intelligent AWD</div></div>
+                    <div class="spec-item"><div class="spec-label">Seating Capacity</div><div class="spec-value">Up to 7</div></div>
+                </div>
+
+                <div class="features-section">
+                    <h3>Premium Standard Features</h3>
+                    <ul class="features-list">
+                        <li>Panoramic moonroof with power sunshade</li>
+                        <li>Nappa leather massaging seats</li>
+                        <li>16-Speaker premium surround sound</li>
+                        <li>Adaptive air suspension setup</li>
+                    </ul>
+                </div>
+
+                <div class="cta-group">
+                    <button class="btn btn-primary">Order Now</button>
+                    <button class="btn btn-secondary">Schedule Test Drive</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="electric" class="product-content">
+            <div class="product-gallery">
+                <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80" alt="Volt Electric GT" class="main-img">
+            </div>
+            <div class="product-info">
+                <h1>Volt Electric GT</h1>
+                <div class="tagline">The future of grand touring is instantaneous.</div>
+                <div class="price">$79,900</div>
+                <p class="description">Zero emissions, zero compromises. The Volt Electric GT utilizes dual high-output electric motors to provide hyper-car performance with Grand Touring comfort. Recharge rapidly and journey further.</p>
+                
+                <div class="specs-grid">
+                    <div class="spec-item"><div class="spec-label">Battery Range</div><div class="spec-value">Up to 320 miles</div></div>
+                    <div class="spec-item"><div class="spec-label">Power</div><div class="spec-value">450 HP (Dual Motor)</div></div>
+                    <div class="spec-item"><div class="spec-label">Fast Charging</div><div class="spec-value">10-80% in 22 mins</div></div>
+                    <div class="spec-item"><div class="spec-label">0-60 mph</div><div class="spec-value">3.2 seconds</div></div>
+                </div>
+
+                <div class="features-section">
+                    <h3>Premium Standard Features</h3>
+                    <ul class="features-list">
+                        <li>Next-gen augmented reality head-up display</li>
+                        <li>Sustainable eco-leather composite interior</li>
+                        <li>Level 2 semi-autonomous highway pilot</li>
+                        <li>Over-the-air performance updates</li>
+                    </ul>
+                </div>
+
+                <div class="cta-group">
+                    <button class="btn btn-primary">Order Now</button>
+                    <button class="btn btn-secondary">Schedule Test Drive</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Apex Motors. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function switchModel(modelId) {
+            // Remove active status from all tab buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Remove active status from all product sections
+            const contents = document.querySelectorAll('.product-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            // Add active status to selected button and content block
+            event.currentTarget.classList.add('active');
+            document.getElementById(modelId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
