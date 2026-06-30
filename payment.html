@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout | Apex Motors</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f7;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: #1a1a1a;
+            padding: 1rem 5%;
+            text-align: center;
+        }
+
+        .logo {
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #ff3e3e;
+        }
+
+        .checkout-container {
+            max-width: 1100px;
+            width: 100%;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+            flex: 1;
+        }
+
+        .card-panel {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #f4f4f7;
+            padding-bottom: 0.5rem;
+        }
+
+        /* Form Controls */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            border-color: #ff3e3e;
+        }
+
+        /* Summary Panel */
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .summary-total {
+            border-top: 2px dashed #eee;
+            padding-top: 1rem;
+            margin-top: 1rem;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 1rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn-submit:hover {
+            background-color: #218838;
+        }
+
+        .secure-badge {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 1rem;
+        }
+
+        /* Responsive styling */
+        @media (max-width: 850px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+            .order-summary {
+                order: -1; /* Put summary on top for mobile screens */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">APEX<span>MOTORS</span></a>
+    </header>
+
+    <div class="checkout-container">
+        <div class="card-panel">
+            <h2>Payment Method</h2>
+            <form onsubmit="processPayment(event)">
+                <div class="form-group">
+                    <label for="card-name">Name on Card</label>
+                    <input type="text" id="card-name" placeholder="John Doe" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="card-number">Card Number</label>
+                    <input type="text" id="card-number" placeholder="4111 2222 3333 4444" maxlength="19" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="card-expiry">Expiry Date</label>
+                        <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="card-cvc">CVC / CVV</label>
+                        <input type="password" id="card-cvc" placeholder="123" maxlength="4" required>
+                    </div>
+                </div>
+
+                <h2>Billing Address</h2>
+                <div class="form-group">
+                    <label for="address">Street Address</label>
+                    <input type="text" id="address" placeholder="123 Main St" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="zip">Zip / Postal Code</label>
+                        <input type="text" id="zip" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">Complete Secure Order</button>
+            </form>
+        </div>
+
+        <div class="card-panel order-summary" style="background-color: #fafafa;">
+            <h2>Order Summary</h2>
+            <div class="summary-item">
+                <span style="font-weight: 600;">Aero Sport Sedan</span>
+                <span>$45,000.00</span>
+            </div>
+            <div class="summary-item">
+                <span style="color: #666;">Exterior: Obsidian Black</span>
+                <span>Included</span>
+            </div>
+            <div class="summary-item">
+                <span style="color: #666;">Destination & Handling</span>
+                <span>$1,200.00</span>
+            </div>
+            <div class="summary-item">
+                <span style="color: #666;">Estimated Tax</span>
+                <span>$3,600.00</span>
+            </div>
+            
+            <div class="summary-item summary-total">
+                <span>Total Amount</span>
+                <span style="color: #ff3e3e;">$49,800.00</span>
+            </div>
+
+            <div class="secure-badge">
+                <span>🔒 SSL Encrypted & Secure Checkout</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function processPayment(e) {
+            e.preventDefault();
+            alert("Payment simulated successfully! Thank you for your order with Apex Motors.");
+        }
+
+        // Quick client-side auto-formatting for card inputs
+        document.getElementById('card-number').addEventListener('input', function (e) {
+            e.target.value = e.target.value.replace(/[^\d]/g, '').replace(/(.{4})/g, '$1 ').trim();
+        });
+
+        document.getElementById('card-expiry').addEventListener('input', function (e) {
+            e.target.value = e.target.value.replace(/[^\d]/g, '').replace(/(.{2})/, '$1/').trim();
+        });
+    </script>
+
+</body>
+</html>
